@@ -1,0 +1,21 @@
+<script>
+/* البحث بدون إرسال النموذج */
+const go=document.querySelector('#search button.btn');
+const count=document.createElement('p');
+count.className='text-center mb-4 font-bold';
+$('cards').before(count);
+function search(){
+  render();
+  count.textContent='نتائج البحث: '+$('cards').children.length;
+  $('props').scrollIntoView({behavior:'smooth'});
+}
+go.type='button';
+go.onclick=search;
+
+/* صور حقيقية: photos/1.jpg إلى photos/4.jpg */
+P.forEach((p,i)=>{
+  const src=`photos/${i+1}.jpg`, test=new Image();
+  test.onload=()=>{p.img=src;render()};
+  test.src=src;
+});
+</script>
